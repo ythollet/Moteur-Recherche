@@ -83,6 +83,7 @@ if "derniere_recherche" in st.session_state:
             width = "stretch",
             column_config = {
                 "auteurs": "Auteurs",
+                "cos_recherche_document": "score de similarité",
                 "url": st.column_config.LinkColumn(
                     "lien", display_text = "Ouvrir l’article"
                 )

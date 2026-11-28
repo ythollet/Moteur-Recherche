@@ -17,6 +17,7 @@ class Author:
 
     __nb_docs: Optional[int] = None
     """ Nombre de documents écrits par l'auteur """
+
     @property
     def nb_docs(
         self
