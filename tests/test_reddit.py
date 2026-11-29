@@ -29,7 +29,11 @@ def test_collecte_reddit_hot_et_filtrage(tmp_path, monkeypatch, nom_auteur):
 
     df = pd.read_csv(tmp_path / "RawData/reddit.csv", sep="\t")
     assert len(df) == 3
-    assert df.loc[0, "auteur"] == (nom_auteur if nom_auteur is not None else "[deleted]")
+    auteur = df.loc[0, "auteur"]
+    if nom_auteur is None:
+        assert pd.isna(auteur)
+    else:
+        assert auteur == nom_auteur
     assert pd.to_datetime(df.loc[0, "date"]).timestamp() == 1700000000
     assert client.subreddit.call_count == 3
     communaute.hot.assert_called_with(limit=None)
